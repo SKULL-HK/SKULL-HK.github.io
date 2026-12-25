@@ -243,4 +243,17 @@ let n=1;q.querySelectorAll('button')[0].onclick=e=>{e.stopPropagation();n=Math.m
 q.querySelectorAll('button')[1].onclick=e=>{e.stopPropagation();n++;q.querySelector('b').textContent=n};
 b.dataset.qty='1';let orig=b.onclick;b.onclick=e=>{let f=cart.find(x=>x.name===items[k][1]);let before=f?f.qty:0;orig(e);let now=cart.find(x=>x.name===items[k][1]);if(now)now.qty=before+n;saveCart()};
 wrap.appendChild(b);wrap.appendChild(q);c.querySelector('div').appendChild(wrap)});
+</script><div id="chatBtn" style="position:fixed;right:18px;bottom:156px;z-index:250;background:#222;color:#e8c15a;border:1px solid #c9a227;border-radius:50%;width:56px;height:56px;display:flex;align-items:center;justify-content:center;font-size:24px;cursor:pointer">💬</div>
+<div id="chatBox" style="display:none;position:fixed;right:18px;bottom:224px;z-index:320;width:min(92vw,340px);background:#0a0a0a;border:1px solid #333;border-radius:12px;padding:18px;color:#fff"><b>SKULL 線上客服</b><div id="chatMsgs" style="height:220px;overflow:auto;margin:12px 0;line-height:1.6"></div><div style="display:flex;gap:8px"><input id="chatInput" placeholder="輸入訊息…" style="flex:1;padding:10px;background:#111;color:#fff;border:1px solid #333;border-radius:8px"><button id="chatSend" style="padding:10px 16px;background:#c9a227;border:0;border-radius:8px;font-weight:bold">傳送</button></div></div>
+<script type="module">
+import{getApps}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,addDoc,query,orderBy,onSnapshot}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+let app=getApps()[0],db=getFirestore(app),me=null;
+onAuthStateChanged(getAuth(app),u=>{me=u;loadChat()});
+function loadChat(){let box=document.getElementById('chatMsgs');if(!me){box.innerHTML='<p style="color:#aaa">請先登入先可以留言俾客服。</p>';return}
+onSnapshot(query(collection(db,'chats',me.uid,'msgs'),orderBy('time')),snap=>{box.innerHTML='';snap.forEach(d=>{let x=d.data();let p=document.createElement('p');p.style.textAlign=x.from==='admin'?'left':'right';p.innerHTML='<span style="background:'+(x.from==='admin'?'#222':'#c9a227')+';color:'+(x.from==='admin'?'#fff':'#000')+';padding:7px 11px;border-radius:12px;display:inline-block">'+x.text+'</span>';box.appendChild(p)});box.scrollTop=box.scrollHeight})}
+document.getElementById('chatBtn').onclick=()=>{let b=document.getElementById('chatBox');b.style.display=b.style.display==='none'?'block':'none'};
+document.getElementById('chatSend').onclick=async()=>{let v=document.getElementById('chatInput').value.trim();if(!v||!me)return;document.getElementById('chatInput').value='';
+await addDoc(collection(db,'chats',me.uid,'msgs'),{text:v,from:'member',name:me.displayName||me.email.split('@')[0],email:me.email,time:Date.now()})};
 </script></body></html><script async src="/.netlify/scripts/hud?variant=public" data-nf-variant="public" data-netlify-site-id="4107dddb-c528-48a5-9005-8c0ec1bc9560" data-app-host="app.netlify.com" data-account-tier="free"></script>
