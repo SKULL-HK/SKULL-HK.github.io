@@ -1,0 +1,23 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKULL 管理後台</title>
+<style>body{background:#000;color:#fff;font-family:Arial,sans-serif;margin:0;padding:24px}h1{letter-spacing:4px}.card{border:1px solid #333;border-radius:10px;padding:16px;margin:12px 0;background:#0a0a0a}input,select{padding:8px;margin:4px;background:#111;color:#fff;border:1px solid #333;border-radius:6px}button{padding:9px 16px;background:#c9a227;border:0;border-radius:6px;font-weight:bold;cursor:pointer}button.del{background:#a33;color:#fff}.msg{color:#c9a227}</style></head>
+<body><h1>SKULL 後台</h1><p class="msg" id="msg">載入中…</p><div id="list"></div><p><a href="index.html" style="color:#c9a227">返回主頁</a></p>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,getDocs,doc,setDoc,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const app=initializeApp({apiKey:"AIzaSyAxXnxz2uE-CZX5ozHjE4pO7_I3pbqmsp0",authDomain:"skull-hk.firebaseapp.com",projectId:"skull-hk"});
+const auth=getAuth(app),db=getFirestore(app),msg=document.getElementById('msg'),list=document.getElementById('list');
+onAuthStateChanged(auth,async u=>{if(!u){location.href='login.html';return}
+try{let snap=await getDocs(collection(db,'members'));msg.textContent='共 '+snap.size+' 位會員（登入：'+u.email+'）';
+snap.forEach(d=>{let x=d.data(),c=document.createElement('div');c.className='card';
+c.innerHTML=`<b>${x.email||d.id}</b><br>
+用戶名 <input value="${x.name||''}" data-k="name"> 姓名 <input value="${x.realname||''}" data-k="realname">
+性別 <input value="${x.gender||''}" data-k="gender"> 生日 <input value="${x.birthday||''}" data-k="birthday">
+電話 <input value="${x.phone||''}" data-k="phone"> 地址 <input value="${x.address||''}" data-k="address">
+等級 <input value="${x.level||'普通會員'}" data-k="level"><br><br>
+<button>儲存</button> <button class="del">刪除資料</button>`;
+let[b,del]=c.querySelectorAll('button');
+b.onclick=async()=>{let o={};c.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value);await setDoc(doc(db,'members',d.id),o,{merge:true});msg.textContent='已儲存 '+(x.email||d.id)};
+del.onclick=async()=>{if(confirm('確定刪除呢位會員資料？')){await deleteDoc(doc(db,'members',d.id));c.remove()}};
+list.appendChild(c)})}catch(e){msg.textContent='讀取失敗：'+(e.code||e.message)+'（可能未設定管理員權限）'}});
+</script></body></html>
