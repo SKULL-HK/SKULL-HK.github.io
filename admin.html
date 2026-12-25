@@ -8,7 +8,7 @@ import{getFirestore,collection,getDocs,doc,setDoc,deleteDoc}from"https://www.gst
 const app=initializeApp({apiKey:"AIzaSyAxXnxz2uE-CZX5ozHjE4pO7_I3pbqmsp0",authDomain:"skull-hk.firebaseapp.com",projectId:"skull-hk"});
 const auth=getAuth(app),db=getFirestore(app),msg=document.getElementById('msg'),list=document.getElementById('list');
 onAuthStateChanged(auth,async u=>{if(!u){location.href='login.html';return}
-try{let snap=await getDocs(collection(db,'members'));msg.textContent='共 '+snap.size+' 位會員（登入：'+u.email+'）';
+try{let snap=await getDocs(collection(db,'members'));msg.textContent='共 '+snap.size+' 位會員（登入：'+(u.displayName||u.email.split('@')[0])+'）';
 snap.forEach(d=>{let x=d.data(),c=document.createElement('div');c.className='card';
 c.innerHTML=`<b>${x.email||d.id}</b><br>
 用戶名 <input value="${x.name||''}" data-k="name"> 
@@ -19,5 +19,5 @@ c.innerHTML=`<b>${x.email||d.id}</b><br>
 let[b,del,rst]=c.querySelectorAll('button');rst.onclick=async()=>{await sendPasswordResetEmail(auth,x.email);msg.textContent='已寄重設密碼email俾 '+x.email};
 b.onclick=async()=>{let o={};c.querySelectorAll('input').forEach(i=>o[i.dataset.k]=i.value);await setDoc(doc(db,'members',d.id),o,{merge:true});msg.textContent='已儲存 '+(x.email||d.id)};
 del.onclick=async()=>{if(confirm('確定刪除呢位會員資料？')){await deleteDoc(doc(db,'members',d.id));c.remove()}};
-list.appendChild(c)});let os=await getDocs(collection(db,'orders'));let od=document.getElementById('orders');os.forEach(d=>{let x=d.data(),c=document.createElement('div');c.className='card';c.innerHTML='<b>'+x.no+'</b> '+x.email+'<br>'+(x.items||[]).map(i=>i.name+' x'+i.qty).join('、')+'<br>總數 HK$'+x.total+' 狀態：<input value="'+(x.status||'')+'"> <button>更新狀態</button>';c.querySelector('button').onclick=async()=>{await setDoc(doc(db,'orders',d.id),{status:c.querySelector('input').value},{merge:true});msg.textContent='已更新 '+x.no};od.appendChild(c)})}catch(e){msg.textContent='讀取失敗：'+(e.code||e.message)+'（可能未設定管理員權限）'}});
+list.appendChild(c)});let os=await getDocs(collection(db,'orders'));let od=document.getElementById('orders');os.forEach(d=>{let x=d.data(),c=document.createElement('div');c.className='card';c.innerHTML='<b>'+x.no+'</b> '+(x.name||(x.email||'').split('@')[0])+'<br>'+(x.items||[]).map(i=>i.name+' x'+i.qty).join('、')+'<br>總數 HK$'+x.total+' 狀態：<input value="'+(x.status||'')+'"> <button>更新狀態</button>';c.querySelector('button').onclick=async()=>{await setDoc(doc(db,'orders',d.id),{status:c.querySelector('input').value},{merge:true});msg.textContent='已更新 '+x.no};od.appendChild(c)})}catch(e){msg.textContent='讀取失敗：'+(e.code||e.message)+'（可能未設定管理員權限）'}});
 </script></body></html>

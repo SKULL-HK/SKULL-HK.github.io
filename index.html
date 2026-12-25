@@ -230,7 +230,7 @@ document.getElementById('checkoutBtn').onclick=async()=>{if(!cart.length){docume
 let no='SK'+Date.now().toString().slice(-8);let total=cart.reduce((a,c)=>a+c.price*c.qty,0);
 try{let m=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js');let au=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js');
 let apps=await import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js');let app=apps.getApps()[0];let u=au.getAuth(app).currentUser;
-await m.setDoc(m.doc(m.getFirestore(app),'orders',no),{no,items:cart,total,email:u?u.email:'訪客',uid:u?u.uid:'',status:'待付款',time:new Date().toISOString()})}catch(e){}
+await m.setDoc(m.doc(m.getFirestore(app),'orders',no),{no,items:cart,total,email:u?u.email:'訪客',name:u?(u.displayName||u.email.split('@')[0]):'訪客',uid:u?u.uid:'',status:'待付款',time:new Date().toISOString()})}catch(e){}
 document.getElementById('cartMsg').innerHTML='落單成功！訂單號碼：<b>'+no+'</b><br>請按上面付款方法入數，再WhatsApp店主確認，記得講訂單號碼。';cart=[];saveCart();renderCart()};
 saveCart();
 document.querySelectorAll('#grid .card').forEach((c,k)=>{let b=document.createElement('button');b.textContent='加入購物車';b.style.cssText='margin-top:10px;padding:9px 16px;background:#c9a227;border:0;border-radius:6px;font-weight:bold;cursor:pointer';
