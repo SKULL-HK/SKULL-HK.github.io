@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKULL Forum</title><style>
+*{margin:0;box-sizing:border-box}body{font-family:-apple-system,"PingFang HK",sans-serif;background:#0b0b0d;color:#f5f5f7}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:rgba(10,10,12,.9);border-bottom:1px solid #ffffff1a}
+header img{height:46px}nav a{color:#f5f5f7;text-decoration:none;margin-left:20px;font-size:15px}nav a:hover{color:#ffd60a}
+main{max-width:900px;margin:auto;padding:56px 6vw}h1{font-size:40px;margin-bottom:10px}.sub{color:#98989f;margin-bottom:36px;line-height:1.7}
+#disqus_thread{background:#fff;border-radius:20px;padding:24px}
+</style><style>body,a,button,.card{cursor:url("images/cursor-skull.png") 4 4,auto!important}</style></head><body>
+<header><a href="index.html"><img src="images/logo-skull.png" alt="SKULL"></a>
+<nav><a href="index.html">HOME</a><a href="index.html#products">PRODUCTS</a><a href="forum.html" style="color:#ff6b4a">FORUM</a></nav></header>
+<main><h1>SKULL Forum</h1><p class="sub">有咩想講、想問、想訂貨，喺下面留言啦。登入Disqus或者用社交帳戶就可以留言。</p>
+<div id="disqus_thread"></div></main>
+<script>
+var disqus_config=function(){this.page.url=window.location.href;this.page.identifier="skull-forum";};
+(function(){var d=document,s=d.createElement("script");s.src="https://skullcys.disqus.com/embed.js";s.setAttribute("data-timestamp",+new Date());(d.head||d.body).appendChild(s);})();
+</script>
+<script>
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
+document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["s","u","p"].includes(e.key.toLowerCase()))e.preventDefault();if(e.key==="F12")e.preventDefault()});
+</script><style>img{-webkit-user-drag:none;user-select:none}body{user-select:none;-webkit-user-select:none}</style></body></html>

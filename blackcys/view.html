@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑紙</title><style>
+*{margin:0;box-sizing:border-box}body{font-family:-apple-system,"PingFang HK",sans-serif;background:#050505;color:#eee}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;border-bottom:1px solid #ffffff1a}
+header img{height:40px}nav a{color:#eee;text-decoration:none;margin-left:22px;font-size:13px;font-weight:800;letter-spacing:.15em}
+main{max-width:900px;margin:auto;padding:44px 5vw;display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+main img{width:100%;border:1px solid #ffffff22}
+h1{font-size:38px;margin-bottom:16px}.text{color:#bbb;line-height:2;white-space:pre-line}
+.prevnext{display:flex;justify-content:space-between;max-width:900px;margin:auto;padding:0 5vw 60px}
+.prevnext a{color:#e8c15a;text-decoration:none;font-weight:800}
+@media(max-width:760px){main{grid-template-columns:1fr}}
+</style></head><body>
+<header><a href="../index.html"><img src="../images/logo-skull.png"></a><nav><a href="index.htm">← BLACKCYS</a><a href="../forum.html">FORUM</a></nav></header>
+<main><img id="cover"><div><h1 id="title"></h1><p class="text" id="text"></p></div></main>
+<div class="prevnext"><a id="prev"></a><a id="next"></a></div>
+<script>
+const texts={
+1:"（待續）",2:"（待續）",3:"（待續）",4:"（待續）",5:"（待續）",6:"（待續）",7:"（待續）",
+8:"（待續）",9:"（待續）",10:"（待續）",11:"（待續）",12:"（待續）",13:"（待續）",14:"（待續）"};
+const n=Math.min(14,Math.max(1,parseInt(new URLSearchParams(location.search).get("n"))||1));
+document.title="黑紙 CYS "+String(n).padStart(2,"0");
+document.getElementById("cover").src="blackcys/"+String(n).padStart(2,"0")+".jpg?v=5";
+document.getElementById("title").textContent="黑紙 CYS "+String(n).padStart(2,"0");
+document.getElementById("text").textContent=texts[n];
+if(n>1){const p=document.getElementById("prev");p.href="view.html?n="+(n-1);p.textContent="← 上一張"}
+if(n<14){const x=document.getElementById("next");x.href="view.html?n="+(n+1);x.textContent="下一張 →"}
+document.addEventListener("contextmenu",e=>e.preventDefault());
+</script></body></html>
