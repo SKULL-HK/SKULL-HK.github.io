@@ -224,7 +224,7 @@ function renderCart(){let l=document.getElementById('cartList');l.innerHTML=cart
 cart.forEach((c,i)=>{total+=c.price*c.qty;let d=document.createElement('div');d.style.cssText='display:flex;justify-content:space-between;align-items:center;margin:10px 0';
 d.innerHTML='<span>'+c.name+'<br><small style="color:#e8c15a">HK$'+c.price+'</small></span><span><button data-a="-">−</button> '+c.qty+' <button data-a="+">+</button> <button data-a="x">✕</button></span>';
 d.querySelectorAll('button').forEach(b=>b.onclick=()=>{if(b.dataset.a==='+')c.qty++;if(b.dataset.a==='-')c.qty--;if(b.dataset.a==='x'||c.qty<1)cart.splice(i,1);saveCart();renderCart()});l.appendChild(d)});
-document.getElementById('cartTotal').textContent='總數：HK$'+total.toLocaleString()}
+document.getElementById('cartTotal').textContent='總數：HK$'+total.toLocaleString();document.getElementById('payInfo').style.display=cart.length?'':'none'}
 document.getElementById('cartBtn').onclick=()=>{renderCart();document.getElementById('cartModal').style.display='flex'};
 document.getElementById('cartClose').onclick=()=>document.getElementById('cartModal').style.display='none';
 document.getElementById('checkoutBtn').onclick=async()=>{if(!cart.length){document.getElementById('cartMsg').textContent='購物車係空嘅';return}
