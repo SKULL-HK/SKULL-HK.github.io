@@ -10,7 +10,7 @@ const auth=getAuth(app),db=getFirestore(app),msg=document.getElementById('msg'),
 onAuthStateChanged(auth,async u=>{if(!u){location.href='login.html';return}
 try{let snap=await getDocs(collection(db,'members'));msg.textContent='共 '+snap.size+' 位會員（登入：'+(u.displayName||u.email.split('@')[0])+'）';
 snap.forEach(d=>{let x=d.data(),c=document.createElement('div');c.className='card';
-c.innerHTML=`會員號碼：${x.memberNo||'—'}<br><b>${x.email||d.id}</b><br>
+c.innerHTML=`會員號碼 <input type="number" value="${x.memberNo||''}" data-k="memberNo"><br><b>${x.email||d.id}</b><br>
 用戶名 <input value="${x.name||''}" data-k="name"> 
 性別 <input value="${x.gender||''}" data-k="gender"> 出生日期 <input type="date" value="${x.birthday||''}" data-k="birthday">
 電話 <input value="${x.phone||''}" data-k="phone"> 
