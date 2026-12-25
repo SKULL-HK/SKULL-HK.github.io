@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKULL 會員資料</title>
 <style>body{background:#000;color:#fff;font-family:Arial,sans-serif;display:flex;flex-direction:column;align-items:center;margin:0;padding:24px}.box{width:min(94vw,460px);border:1px solid #333;padding:28px;border-radius:12px;background:#0a0a0a}h1{letter-spacing:4px;text-align:center}label{color:#aaa;font-size:13px}input,select{width:100%;padding:11px;margin:5px 0 14px;background:#111;color:#fff;border:1px solid #333;border-radius:8px;box-sizing:border-box}button{width:100%;padding:13px;margin:8px 0;background:#c9a227;color:#000;border:0;border-radius:8px;font-weight:bold;cursor:pointer}button.alt{background:#222;color:#fff}.msg{color:#c9a227;text-align:center}a{color:#c9a227}</style></head>
 <body><div class="box"><h1>SKULL</h1><h2 style="text-align:center">會員資料</h2>
-<label>用戶名</label><input id="uname"><label>Email</label><input id="email" disabled>
+<p id="memberNo" style="color:#e8c15a"></p><label>用戶名</label><input id="uname"><label>Email</label><input id="email" disabled>
 <label>性別</label><select id="gender"><option value="">未填</option><option>男</option><option>女</option></select>
 <label>出生日期</label><input id="birthday" type="date"><label>電話</label><input id="phone" type="tel">
 
@@ -17,4 +17,4 @@ onAuthStateChanged(auth,async u=>{if(!u){location.href='login.html';return}uid=u
 try{let d=await getDoc(doc(db,'members',uid));if(d.exists()){let x=d.data();document.getElementById('gender').value=x.gender||'';document.getElementById('birthday').value=x.birthday||'';document.getElementById('phone').value=x.phone||'';}document.getElementById('msg').textContent=u.emailVerified?'':'未驗證email'}catch(e){document.getElementById('msg').textContent='資料庫未啟用'}});
 document.getElementById('save').onclick=async()=>{try{await updateProfile(auth.currentUser,{displayName:document.getElementById('uname').value.trim()});await setDoc(doc(db,'members',uid),{name:document.getElementById('uname').value,gender:document.getElementById('gender').value,birthday:document.getElementById('birthday').value,phone:document.getElementById('phone').value,email:document.getElementById('email').value},{merge:true});document.getElementById('msg').textContent='儲存成功！'}catch(e){document.getElementById('msg').textContent='儲存失敗：'+(e.code||e.message)}};
 document.getElementById('logout').onclick=async()=>{await signOut(auth);location.href='index.html'};
-</script><div style="max-width:760px;margin:30px auto;padding:0 20px"><p id="memberNo" style="text-align:center;color:#e8c15a"></p><h2 style="text-align:center;letter-spacing:3px">我的訂單</h2><div id="myOrders">載入中…</div></div></body></html>
+</script><div style="max-width:760px;margin:30px auto;padding:0 20px"><h2 style="text-align:center;letter-spacing:3px">我的訂單</h2><div id="myOrders">載入中…</div></div></body></html>
