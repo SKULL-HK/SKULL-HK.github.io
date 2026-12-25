@@ -1,21 +1,18 @@
-<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SKULL Forum</title><link rel="icon" href="favicon.png"><style>
-*{margin:0;box-sizing:border-box}body{font-family:-apple-system,"PingFang HK",sans-serif;background:#0b0b0d;color:#f5f5f7}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 6vw;background:rgba(10,10,12,.9);border-bottom:1px solid #ffffff1a}
-header img{height:46px}nav a{color:#f5f5f7;text-decoration:none;margin-left:20px;font-size:15px}nav a:hover{color:#ffd60a}
-main{max-width:900px;margin:auto;padding:56px 6vw}h1{font-size:40px;margin-bottom:10px}.sub{color:#98989f;margin-bottom:36px;line-height:1.7}
-#disqus_thread{background:#fff;border-radius:20px;padding:24px}
-</style><style>body,a,button,.card{cursor:url("images/cursor-skull.png") 4 4,auto!important}</style></head><body>
-<header><a href="index.html"><img src="images/logo-skull.png" alt="SKULL"></a>
-<nav><a href="index.html">HOME</a><a href="index.html#products">PRODUCTS</a><a href="forum.html" style="color:#ff6b4a">FORUM</a></nav></header>
-<main><h1>SKULL Forum</h1><p class="sub">有咩想講、想問、想訂貨，喺下面留言啦。登入Disqus或者用社交帳戶就可以留言。</p>
-<div id="disqus_thread"></div></main>
-<script>
-var disqus_config=function(){this.page.url=window.location.href;this.page.identifier="skull-forum";};
-(function(){var d=document,s=d.createElement("script");s.src="https://skullcys.disqus.com/embed.js";s.setAttribute("data-timestamp",+new Date());(d.head||d.body).appendChild(s);})();
-</script>
-<script>
-document.addEventListener("contextmenu",e=>e.preventDefault());
-document.addEventListener("dragstart",e=>{if(e.target.tagName==="IMG")e.preventDefault()});
-document.addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["s","u","p"].includes(e.key.toLowerCase()))e.preventDefault();if(e.key==="F12")e.preventDefault()});
-</script><style>img{-webkit-user-drag:none;user-select:none}body{user-select:none;-webkit-user-select:none}</style></body></html>
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SKULL FORUM</title><link rel="icon" href="favicon.png"><style>body{margin:0;background:#0a0a0c;color:#eee;font-family:-apple-system,"PingFang HK",sans-serif}header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid #222}header a{color:#eee;text-decoration:none;margin-right:18px}main{max-width:900px;margin:0 auto;padding:24px}input,textarea{width:100%;box-sizing:border-box;background:#16161a;color:#eee;border:1px solid #333;border-radius:8px;padding:12px;margin:6px 0}button{background:#e8c15a;border:0;border-radius:8px;padding:10px 20px;font-weight:700;cursor:pointer}.post{border:1px solid #2a2a2e;border-radius:12px;padding:16px;margin:12px 0;cursor:pointer}.post:hover{border-color:#e8c15a}.meta{color:#999;font-size:13px}.reply{border-left:3px solid #e8c15a;padding:8px 14px;margin:10px 0;background:#121215}</style></head><body>
+<header><div><a href="index.html">HOME</a><b>SKULL FORUM</b></div><div id="who"></div></header>
+<main><div id="newBox" style="display:none"><h3>開新帖</h3><input id="t" placeholder="標題"><textarea id="c" rows="4" placeholder="內容"></textarea><button id="postBtn">發帖</button></div><p id="msg"></p><div id="list">載入中…</div><div id="thread" style="display:none"><button id="back">← 返回列表</button><div id="threadBody"></div><div id="replyBox" style="display:none"><textarea id="rc" rows="3" placeholder="回覆…"></textarea><button id="replyBtn">回覆</button></div></div></main>
+<script type="module">
+import{initializeApp}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import{getAuth,onAuthStateChanged}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import{getFirestore,collection,addDoc,getDocs,doc,getDoc,query,orderBy,serverTimestamp,deleteDoc}from"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const a=initializeApp({apiKey:"AIzaSyAxXnxz2uE-CZX5ozHjE4pO7_I3pbqmsp0",authDomain:"skull-hk.firebaseapp.com",projectId:"skull-hk"});
+const db=getFirestore(a);let user=null,cur=null;
+const esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+onAuthStateChanged(getAuth(a),u=>{user=u;document.getElementById('who').textContent=u?(u.displayName||u.email):'未登入（去首頁登入）';document.getElementById('newBox').style.display=u?'':'none';document.getElementById('replyBox').style.display=u?'':'none'});
+async function load(){let s=await getDocs(query(collection(db,'posts'),orderBy('time','desc')));let l=document.getElementById('list');l.innerHTML=s.empty?'未有帖，開第一帖啦':'';s.forEach(d=>{let x=d.data();let div=document.createElement('div');div.className='post';div.innerHTML='<b>'+esc(x.title)+'</b><div class="meta">'+esc(x.name)+' · '+(x.time?x.time.toDate().toLocaleString('zh-HK'):'')+'</div>';div.onclick=()=>openPost(d.id,x);l.appendChild(div)})}
+async function openPost(id,x){cur=id;document.getElementById('list').style.display='none';document.getElementById('newBox').style.display='none';document.getElementById('thread').style.display='';let h='<h2>'+esc(x.title)+'</h2><div class="meta">'+esc(x.name)+'</div><p>'+esc(x.content)+'</p>';if(user&&user.email==='sam27e944151@gmail.com')h+='<button id="delPost">刪帖</button>';let rs=await getDocs(query(collection(db,'posts',id,'replies'),orderBy('time')));rs.forEach(r=>{let y=r.data();h+='<div class="reply"><b>'+esc(y.name)+'</b><br>'+esc(y.content)+'</div>'});document.getElementById('threadBody').innerHTML=h;let dp=document.getElementById('delPost');if(dp)dp.onclick=async()=>{if(confirm('刪呢帖？')){await deleteDoc(doc(db,'posts',id));location.reload()}}}
+document.getElementById('back').onclick=()=>location.reload();
+document.getElementById('postBtn').onclick=async()=>{let t=document.getElementById('t').value.trim(),c=document.getElementById('c').value.trim();if(!t||!c)return;await addDoc(collection(db,'posts'),{title:t,content:c,name:user.displayName||user.email,uid:user.uid,time:serverTimestamp()});location.reload()};
+document.getElementById('replyBtn').onclick=async()=>{let c=document.getElementById('rc').value.trim();if(!c||!cur)return;await addDoc(collection(db,'posts',cur,'replies'),{content:c,name:user.displayName||user.email,uid:user.uid,time:serverTimestamp()});location.reload()};
+load().catch(e=>document.getElementById('list').textContent='載入失敗：'+e.code);
+</script></body></html>
