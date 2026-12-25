@@ -137,7 +137,7 @@ sl.addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches
 
 const desc=["iPhone Duo摺機專用殼，黑色磨砂面配白色骷髏頭，摺合唔受阻，防滑耐用。","iPhone 18專用殼，黑色殼身大骷髏頭圖案，三鏡頭平台全包保護。","黑色連帽衛衣，胸口白色骷髏頭印花，前袋設計，厚身保暖。","白色T恤胸口黑色骷髏頭，另有黑色款，百搭易襯。","黑色工裝長褲，多口袋，褲腳骷髏頭刺繡，寬鬆版型。","黑色飛行員外套，背部大骷髏頭連翼圖案，型格保暖。","黑色棒球帽，帽前白色骷髏頭刺繡，可調節帽圍。","黑色斜孭袋，正面大骷髏頭圖案，肩帶可調節，輕便實用。","黑白波鞋，鞋側骷髏頭圖案，厚底舒適，夜街造型首選。","銀色骷髏頭戒指配十字吊墜頸鏈，做舊哥德工藝，克羅心feel。","黑色太陽眼鏡，鏡框銀色細節，防UV鏡片，型格遮陽。","黑色皮帶，銀色骷髏頭帶扣，質感十足。"];
 const modal=document.getElementById("modal");
-document.querySelectorAll(".card").forEach((c,k)=>c.addEventListener("click",e=>{e.preventDefault();
+document.querySelectorAll(".card").forEach((c,k)=>c.addEventListener("click",e=>{e.preventDefault();if(e.target.closest("button"))return;
 modal.querySelector("img").src=c.href;modal.querySelector("h3").textContent=c.querySelector("b").textContent;
 modal.querySelector(".modal-info p").textContent=desc[k]||"";modal.classList.add("open")}));
 modal.addEventListener("click",e=>{if(e.target===modal||e.target.className==="modal-close")modal.classList.remove("open")});
