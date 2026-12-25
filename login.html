@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SKULL 會員登入</title><style>
+body{background:#000;color:#fff;font-family:Arial,sans-serif;display:flex;justify-content:center;align-items:center;min-height:100vh;margin:0}
+.box{width:min(92vw,380px);border:1px solid #333;padding:32px;border-radius:12px;background:#0a0a0a}
+h1{letter-spacing:4px;text-align:center}input{width:100%;padding:12px;margin:8px 0;background:#111;color:#fff;border:1px solid #333;border-radius:8px;box-sizing:border-box}
+button{width:100%;padding:13px;margin:8px 0;background:#c9a227;color:#000;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
+button.alt{background:#222;color:#fff}.msg{text-align:center;color:#c9a227;min-height:22px}a{color:#c9a227}
+</style></head><body><div class="box"><h1>SKULL</h1><p style="text-align:center">會員登入 / 註冊</p>
+<input id="email" type="email" placeholder="Email"><input id="pw" type="password" placeholder="密碼（最少6位）">
+<button id="login">登入</button><button id="reg" class="alt">註冊新會員</button>
+<button id="reset" class="alt">忘記密碼</button><button id="logout" class="alt" style="display:none">登出</button>
+<p class="msg" id="msg"></p><p style="text-align:center"><a href="index.html">返回主頁</a></p></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEmailVerification,sendPasswordResetEmail,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+const app=initializeApp({apiKey:"AIzaSyAxXnxz2uE-CZX5ozHjE4pO7_I3pbqmsp0",authDomain:"skull-hk.firebaseapp.com",projectId:"skull-hk",storageBucket:"skull-hk.firebasestorage.app",messagingSenderId:"922055410776",appId:"1:922055410776:web:caffd658f7edff00cc362d"});
+const auth=getAuth(app),msg=document.getElementById('msg');
+const v=()=>[email.value.trim(),pw.value];
+reg.onclick=async()=>{try{let[e,p]=v(),u=await createUserWithEmailAndPassword(auth,e,p);await sendEmailVerification(u.user);msg.textContent='註冊成功！驗證email已寄出，撳入面條link確認。'}catch(x){msg.textContent=x.message}};
+login.onclick=async()=>{try{let[e,p]=v(),u=await signInWithEmailAndPassword(auth,e,p);msg.textContent=u.user.emailVerified?'登入成功，歡迎 '+e:'未驗證email，請先去信箱撳驗證link。'}catch(x){msg.textContent='登入失敗，請檢查email同密碼。'}};
+reset.onclick=async()=>{try{await sendPasswordResetEmail(auth,email.value.trim());msg.textContent='重設密碼email已寄出。'}catch(x){msg.textContent=x.message}};
+logout.onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{logout.style.display=u?'block':'none';if(u&&u.emailVerified)msg.textContent='已登入：'+u.email});
+</script></body></html>
