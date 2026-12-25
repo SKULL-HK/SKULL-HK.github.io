@@ -111,7 +111,7 @@ section,footer{background:transparent}
 const imgs=[...document.querySelectorAll("#slider video,#slider img")];let i=0;
 let timer;function auto(){clearTimeout(timer);timer=setTimeout(()=>show((i+1)%imgs.length),i===0?40500:3400)}
 const items=[["slide-duo-fluor.jpg","SKULL iPhone Duo Case"],["slide-duo.jpg","SKULL iPhone 18 Case"],["pro-hoodie.jpg","SKULL Hoodie"],["pro-cap.jpg","SKULL Tee"],["slide-pants.jpg","SKULL Cargo Pants"],["slide-jacket.jpg","SKULL Jacket"],["pro-tee.jpg","SKULL Cap"],["slide-shoes.jpg","SKULL Crossbody Bag"],["slide-bag.jpg","SKULL Sneakers"],["slide-sunglasses.jpg","SKULL Silver Jewelry"],["slide-jewelry.jpg","SKULL Sunglasses"],["slide-belt.jpg","SKULL Belt"]];
-document.getElementById("grid").innerHTML=items.map(x=>'<div class="card" data-img="images/'+x[0]+'"><img src="images/'+x[0]+'" loading="lazy"><div><b>'+x[1]+'</b><p>SKULL Original Design</p></div></a>').join("");
+document.getElementById("grid").innerHTML=items.map(x=>'<div class="card" data-img="images/'+x[0]+'"><img src="images/'+x[0]+'" loading="lazy"><div><b>'+x[1]+'</b><p>SKULL Original Design</p></div></div>').join("");
 
 const dots=document.createElement("div");dots.className="dots";
 imgs.forEach((_,k)=>{const d=document.createElement("i");if(k==0)d.className="on";d.onclick=()=>show(k);dots.appendChild(d)});
