@@ -16,8 +16,8 @@ import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,sendEm
 const app=initializeApp({apiKey:"AIzaSyAxXnxz2uE-CZX5ozHjE4pO7_I3pbqmsp0",authDomain:"skull-hk.firebaseapp.com",projectId:"skull-hk",storageBucket:"skull-hk.firebasestorage.app",messagingSenderId:"922055410776",appId:"1:922055410776:web:caffd658f7edff00cc362d"});
 const auth=getAuth(app),msg=document.getElementById('msg');
 const v=()=>[email.value.trim(),pw.value];
-reg.onclick=async()=>{try{let[e,p]=v(),u=await createUserWithEmailAndPassword(auth,e,p);if(name.value.trim())await updateProfile(u.user,{displayName:name.value.trim()});await sendEmailVerification(u.user);msg.textContent='註冊成功！驗證email已寄出，撳入面條link確認。'}catch(x){msg.textContent=x.message}};
-login.onclick=async()=>{try{let[e,p]=v(),u=await signInWithEmailAndPassword(auth,e,p);msg.textContent=u.user.emailVerified?'登入成功，歡迎 '+e:'未驗證email，請先去信箱撳驗證link。'}catch(x){msg.textContent='登入失敗：'+x.code}};
+reg.onclick=async()=>{try{let[e,p]=v(),u=await createUserWithEmailAndPassword(auth,e,p);if(name.value.trim())await updateProfile(u.user,{displayName:name.value.trim()});await sendEmailVerification(u.user);msg.textContent='註冊成功！驗證email已寄出，撳入面條link確認。';setTimeout(()=>location.href='index.html',1500)}catch(x){msg.textContent=x.message}};
+login.onclick=async()=>{try{let[e,p]=v(),u=await signInWithEmailAndPassword(auth,e,p);msg.textContent='登入成功，歡迎 '+e;setTimeout(()=>location.href='index.html',800)}catch(x){msg.textContent='登入失敗：'+x.code}};
 reset.onclick=async()=>{try{await sendPasswordResetEmail(auth,email.value.trim());msg.textContent='重設密碼email已寄出。'}catch(x){msg.textContent=x.message}};
 logout.onclick=()=>signOut(auth);
 onAuthStateChanged(auth,u=>{logout.style.display=u?'block':'none';if(u)msg.textContent=(u.emailVerified?'已登入：':'已登入但未驗證email：')+(u.displayName||u.email)});
