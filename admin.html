@@ -11,9 +11,9 @@ onAuthStateChanged(auth,async u=>{if(!u){location.href='login.html';return}
 try{let snap=await getDocs(collection(db,'members'));msg.textContent='共 '+snap.size+' 位會員（登入：'+u.email+'）';
 snap.forEach(d=>{let x=d.data(),c=document.createElement('div');c.className='card';
 c.innerHTML=`<b>${x.email||d.id}</b><br>
-用戶名 <input value="${x.name||''}" data-k="name"> 姓名 <input value="${x.realname||''}" data-k="realname">
+用戶名 <input value="${x.name||''}" data-k="name"> 
 性別 <input value="${x.gender||''}" data-k="gender"> 生日 <input value="${x.birthday||''}" data-k="birthday">
-電話 <input value="${x.phone||''}" data-k="phone"> 地址 <input value="${x.address||''}" data-k="address">
+電話 <input value="${x.phone||''}" data-k="phone"> 
 等級 <input value="${x.level||'普通會員'}" data-k="level"><br><br>
 <button>儲存</button> <button class="del">刪除資料</button>`;
 let[b,del]=c.querySelectorAll('button');
